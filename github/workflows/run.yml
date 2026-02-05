@@ -1,0 +1,25 @@
+name: Get CRM Leads
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Setup Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.9'
+      - name: Install Tools
+        run: pip install requests beautifulsoup4
+      - name: Run Scraper
+        run: python scraper.py
+      - name: Save Data
+        run: |
+          git config --global user.name "Umair-Bot"
+          git config --global user.email "bot@example.com"
+          git add crm_leads.csv
+          git commit -m "New Leads Found" || exit 0
+          git push
